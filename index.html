@@ -6,18 +6,22 @@
 <meta name="description" content="Take a scooter ride, walk the Municipal Garden and watch festival floats roll through Margao in interactive 3D.">
 <meta name="theme-color" content="#102b29">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Margao 360° · Explore the heart of Margao">
+<meta property="og:title" content="Margao Alive · Explore the heart of Margao">
 <meta property="og:description" content="Walk to Grace Church, ride past SBI and watch the same street turn into Shigmo night.">
 <meta property="og:image" content="media/social.jpg">
-<title>Margao 360° · Explore the heart of Margao</title>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 60V26Q4 4 32 4t28 22v34z' fill='%2316332c'/%3E%3Cpath d='M14 60V34q0-9 8-9t8 9v26m4 0V34q0-9 8-9t8 9v26' fill='none' stroke='%23f2ca8d' stroke-width='5'/%3E%3C/svg%3E">
+<title>Margao Alive · Explore the heart of Margao</title>
 <link rel="preload" href="media/city-cover.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script src="photos.js" defer></script>
-<script src="app.js?v=25" defer></script>
+<link rel="stylesheet" href="style.css?v=44">
+<script src="photos.js?v=44" defer></script>
+<script src="stories.js?v=44" defer></script>
+<script src="alive.js?v=44" defer></script>
+<script src="app.js?v=95fb414fa5d9" defer></script>
 </head>
 <body>
 <header class="mast">
-  <a class="brand" href="./" aria-label="Margao 360 home"><span class="monogram" aria-hidden="true">M</span><span>Margao <b>360°</b><small>MADGAON · GOA</small></span></a>
+  <a class="brand" href="./" aria-label="Margao Alive home"><span class="monogram" aria-hidden="true">M</span><span>Margao <b>Alive</b><small>MADGAON · GOA</small></span></a>
   <nav aria-label="Site">
     <button type="button" class="quiet" data-open="sources">Sources</button>
     <button type="button" class="outline" data-open="trailer">Watch trailer</button>
@@ -27,9 +31,9 @@
   <section class="hero" id="hero" aria-labelledby="welcome-title">
     <img src="media/city-cover.webp" width="1280" height="720" fetchpriority="high" alt="Street-level 3D render of the brick-red Margao Municipal Council and its busy crossing">
     <div class="hero-copy">
-      <h1 id="welcome-title">The heart<br>of <em>Margao</em></h1>
-      <p>Fly over Municipal Garden, ride past the landmarks and watch the streets turn into Shigmo night.</p>
-      <button type="button" class="primary" id="start">Start exploring in 3D</button>
+      <h1 id="welcome-title">Margao<br><em>Alive</em></h1>
+      <p>Step in at the garden gate, meet the people of Margao and follow the floats on Shigmo night.</p>
+      <button type="button" class="primary" id="start">Explore in 3D</button> <button type="button" class="outline" id="locals">Meet the locals</button>
     </div>
     <span class="hero-caption">Municipal Council · 3D reconstruction</span>
   </section>
@@ -38,6 +42,12 @@
       <div class="viewport" id="viewport">
         <img class="backdrop" src="media/city-cover.webp" alt="" width="960" height="540">
         <div id="frame-mount"></div>
+        <canvas id="atlas" hidden aria-label="Live map of Margao. Select a resident from the list or tap a dot."></canvas>
+        <div id="life-hud" hidden>
+          <div class="clock-chip"><i></i><span id="map-time"></span></div>
+          <div id="map-actions"><button id="zoom-map">Whole city</button><button id="map-toggle">Live map</button></div>
+          <div id="resident-tag"><div id="tag-face" class="face"></div><div><b id="tag-name"></b><span id="tag-copy"></span></div></div>
+        </div><button type="button" id="meet" hidden><i class="face" id="meet-face" aria-hidden="true"></i><span id="meet-name">Say hello</span></button>
         <video id="recorded-view" class="recorded-view" controls playsinline preload="none" aria-label="Recorded preview of the selected scene" hidden></video>
         <video id="santa-hello" muted playsinline preload="none" aria-label="Santa waves and winks outside Grace Optics" hidden></video>
         <button type="button" class="primary" id="wave" hidden>Wave to Santa</button>
@@ -55,6 +65,7 @@
           <figcaption id="photo-credit"></figcaption>
         </figure>
       </div>
+      <div class="story" id="story" aria-live="polite" hidden><h2 id="story-title"></h2><p id="story-text"></p><p class="hint" id="story-hint" hidden></p><div class="float-picker" id="float-picker" hidden><button type="button" id="float-back" aria-label="Previous float">‹</button><span id="float-name"></span><button type="button" id="float-next" aria-label="Next float">›</button></div></div>
       <div class="scene-toolbar" aria-label="Current scene controls">
         <button type="button" id="share" class="outline">Share view</button>
         <button type="button" id="sound" class="quiet" aria-pressed="false">Sound off</button>
@@ -66,17 +77,18 @@
     <div class="control-column">
       <nav class="tabs" aria-label="Explore Margao">
         <button type="button" id="tab-tours" aria-controls="tours" aria-pressed="true" data-tab="tours">Tours</button>
+        <button type="button" id="tab-life" aria-controls="life" aria-pressed="false" data-tab="life">People</button>
         <button type="button" id="tab-festivals" aria-controls="festivals" aria-pressed="false" data-tab="festivals">Festivals</button>
         <button type="button" id="tab-places" aria-controls="places" aria-pressed="false" data-tab="places">Places</button>
       </nav>
       <section class="tab-panel" id="tours" aria-labelledby="tab-tours">
         <div class="menu">
-          <button type="button" data-tour="drone"><img src="media/still-drone.webp" width="1152" height="648" loading="lazy" alt=""><strong>Drone tour</strong><small>Circle the garden and council</small></button>
+          <button type="button" data-tour="drone"><img src="media/still-drone.webp?v=44" width="1152" height="648" loading="lazy" alt=""><strong>Drone tour</strong><small>Circle the garden and council</small></button>
           <button type="button" data-tour="scooter"><img src="media/ride-scooter.webp" width="1280" height="720" loading="lazy" alt=""><strong>Scooter tour</strong><small>Ride past SBI and the Post Office</small></button>
-          <button type="button" data-tour="walk"><img src="media/still-walk.webp" width="486" height="300" loading="lazy" alt=""><strong>Walking tour</strong><small>Climb the steps to Grace Church</small></button>
-          <button type="button" data-tour="wander"><img src="media/still-walk.webp" width="486" height="300" loading="lazy" alt=""><strong>Free walk</strong><small>WASD or arrows. Drag to look.</small></button>
-          <button type="button" data-tour="ride"><img src="media/ride-scooter.webp" width="1280" height="720" loading="lazy" alt=""><strong>Ride a scooter</strong><small>W to go, S to brake, A/D to steer.</small></button>
-          <button type="button" data-tour="free"><img src="media/still-free.webp" width="486" height="300" loading="lazy" alt=""><strong>Free flight</strong><small>Explore on your own</small></button>
+          <button type="button" data-tour="walk"><img src="media/tour-walk.webp?v=44" width="1280" height="720" loading="lazy" alt=""><strong>Walking tour</strong><small>Climb the steps to Grace Church</small></button>
+          <button type="button" data-tour="wander"><img src="media/tour-wander.webp?v=44" width="1280" height="720" loading="lazy" alt=""><strong>Free walk</strong><small>Go anywhere and talk to people</small></button>
+          <button type="button" data-tour="ride"><img src="media/tour-ride.webp?v=44" width="1280" height="720" loading="lazy" alt=""><strong>Ride a scooter</strong><small>You steer, with working mirrors</small></button>
+          <button type="button" data-tour="free"><img src="media/tour-free.webp?v=44" width="1280" height="720" loading="lazy" alt=""><strong>Free flight</strong><small>Explore on your own</small></button>
         </div>
       </section>
       <section class="tab-panel" id="festivals" aria-labelledby="tab-festivals" hidden>
@@ -88,46 +100,101 @@
           </div>
         </div>
         <div class="chips" aria-label="Festival">
-          <button type="button" data-festival="everyday"><img src="media/still-drone.webp" width="1152" height="648" loading="lazy" alt=""><span>Everyday</span></button>
-          <button type="button" data-festival="carnival"><img src="media/still-carnival.webp" width="1152" height="648" loading="lazy" alt=""><span>Carnival</span></button>
-          <button type="button" data-festival="shigmo"><img src="media/still-shigmo.webp" width="1152" height="648" loading="lazy" alt=""><span>Shigmo</span></button>
-          <button type="button" data-festival="narkasur"><img src="media/still-narkasur.webp" width="1152" height="648" loading="lazy" alt=""><span>Narkasur</span></button>
-          <button type="button" data-festival="lanterns"><img src="media/still-lanterns.webp" width="1152" height="648" loading="lazy" alt=""><span>Akash Kandeel</span></button>
-          <button type="button" data-festival="ganesh"><img src="media/still-ganesh.webp" width="1152" height="648" loading="lazy" alt=""><span>Ganesh Chaturthi</span></button>
-          <button type="button" data-festival="visarjan"><img src="media/still-visarjan.webp" width="1152" height="648" loading="lazy" alt=""><span>Visarjan</span></button>
-          <button type="button" data-festival="christmas"><img src="media/still-christmas-santas.webp" width="1152" height="648" loading="lazy" alt=""><span>Christmas</span></button>
+          <button type="button" data-festival="everyday"><img src="media/still-drone.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>Everyday</span><small>Any afternoon</small></button>
+          <button type="button" data-festival="carnival"><img src="media/still-carnival.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>Carnival</span><small>Before Lent</small></button>
+          <button type="button" data-festival="shigmo"><img src="media/still-shigmo.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>Shigmo</span><small>Spring</small></button>
+          <button type="button" data-festival="narkasur"><img src="media/still-narkasur.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>Narkasur</span><small>Diwali eve</small></button>
+          <button type="button" data-festival="lanterns"><img src="media/still-lanterns.webp" width="1152" height="648" loading="lazy" alt=""><span>Akash Kandeel</span><small>Diwali</small></button>
+          <button type="button" data-festival="ganesh"><img src="media/still-ganesh.webp" width="1152" height="648" loading="lazy" alt=""><span>Ganesh Chaturthi</span><small>Chavath</small></button>
+          <button type="button" data-festival="visarjan"><img src="media/still-visarjan.webp" width="1152" height="648" loading="lazy" alt=""><span>Visarjan</span><small>The farewell</small></button>
+          <button type="button" data-festival="christmas"><img src="media/still-christmas-santas.webp" width="1152" height="648" loading="lazy" alt=""><span>Christmas</span><small>December</small></button>
         </div>
       </section>
       <section class="tab-panel" id="places" aria-labelledby="tab-places" hidden>
-        <div class="chips" aria-label="Landmark">
-          <button type="button" data-place="street">Full garden</button>
-          <button type="button" data-place="plan">Site plan</button>
+        <section class="place-group" aria-labelledby="group-0"><h3 id="group-0">Landmarks</h3><div class="chips">
+          <button type="button" data-place="gate">Garden gate</button>
           <button type="button" data-place="council">Municipal Council</button>
-          <button type="button" data-place="pilots">MMC motorcycle taxis</button>
-          <button type="button" data-place="market">Poders behind the Council</button>
-          <button type="button" data-place="south">Municipal Garden</button>
-          <button type="button" data-place="benches">Garden benches</button>
-          <button type="button" data-place="family">Family walk</button>
-          <button type="button" data-place="friends">Friends meeting</button>
-          <button type="button" data-place="north">Aga Khan Park</button>
           <button type="button" data-place="grace">Grace Church</button>
           <button type="button" data-place="steps">Church steps</button>
-          <button type="button" data-place="grace-shops">Garden-side shops</button>
-          <button type="button" data-place="papers">Newspaper vendor</button>
-          <button type="button" data-place="counter">Inside Khadi India Lounge</button>
-          <button type="button" data-place="lohia-shops">Lohia Maidan shops</button>
           <button type="button" data-place="school">Fatima School</button>
           <button type="button" data-place="post">Post Office</button>
           <button type="button" data-place="sbi">SBI</button>
+        </div></section>
+        <section class="place-group" aria-labelledby="group-1"><h3 id="group-1">In the garden</h3><div class="chips">
+          <button type="button" data-place="south">Municipal Garden</button>
+          <button type="button" data-place="north">Aga Khan Park</button>
+          <button type="button" data-place="benches">Garden benches</button>
+          <button type="button" data-place="family">Family walk</button>
+          <button type="button" data-place="friends">Friends meeting</button>
+        </div></section>
+        <section class="place-group" aria-labelledby="group-2"><h3 id="group-2">Street life</h3><div class="chips">
+          <button type="button" data-place="pilots">Motorcycle pilots</button>
+          <button type="button" data-place="market">Poders behind the Council</button>
+          <button type="button" data-place="papers">Newspaper vendor</button>
+          <button type="button" data-place="counter">Inside Khadi India Lounge</button>
+        </div></section>
+        <section class="place-group" aria-labelledby="group-3"><h3 id="group-3">Shops</h3><div class="chips">
+          <button type="button" data-place="grace-shops">Garden-side shops</button>
+          <button type="button" data-place="lohia-shops">Lohia Maidan shops</button>
+          <button type="button" data-place="mabai">Mabai Hotel shops</button>
+          <button type="button" data-place="choko">Choko Hub &amp; Mabai entrance</button>
+          <button type="button" data-place="specto">Specto Opticals</button>
+          <button type="button" data-place="klobby">Karnataka Bank &amp; Golden Sands</button>
+          <button type="button" data-place="mabaisouth">Mabai to Grace Church shops</button>
+          <button type="button" data-place="federal">Lavina Stores &amp; Federal Bank</button>
+          <button type="button" data-place="raikar">Raikar Jewellers, Stores &amp; Studio</button>
+        </div></section>
+        <section class="place-group" aria-labelledby="group-4"><h3 id="group-4">Walk the arcades</h3><div class="chips">
+          <button type="button" data-place="mabaiwalk">Along the Mabai shops</button>
+          <button type="button" data-place="southwalk">Past Federal Bank</button>
+        </div></section>
+        <section class="place-group" aria-labelledby="group-5"><h3 id="group-5">Festival spots</h3><div class="chips">
           <button type="button" data-place="mandap" data-in-festival="ganesh">Ganapati Mandap</button>
           <button type="button" data-place="santa" data-in-festival="christmas">Meet Santa</button>
           <button type="button" data-place="parade">Parade road</button>
-        </div>
+        </div></section>
+        <section class="place-group" aria-labelledby="group-6"><h3 id="group-6">From above</h3><div class="chips">
+          <button type="button" data-place="street">Full garden</button>
+          <button type="button" data-place="plan">Site plan</button>
+        </div></section>
         <div id="comparison" class="comparison" hidden>
           <p id="comparison-label"></p>
+          <a id="panorama" target="_blank" rel="noopener noreferrer" class="outline" hidden>Compare in Street View</a>
           <button type="button" id="open-photo" class="outline">Compare with real photo</button>
         </div>
       </section>
+      <section class="tab-panel" id="life" aria-labelledby="tab-life" hidden>
+ <div class="daybar"><span><i></i> Day <b id="dayNo">1</b> · <time id="now">15:30</time></span><span id="climate"></span></div>
+ <div class="profile">
+  <div class="face" id="mug" aria-hidden="true"></div>
+  <div class="bio"><select id="who" aria-label="Choose a resident"></select><span id="role"></span></div>
+  <button id="next-local" aria-label="Next resident">Next</button>
+ </div>
+ <div class="what"><strong id="doing"></strong><div id="why"></div></div>
+ <div class="pair"><button class="primary" id="follow">Follow in 3D</button><button id="converse" aria-expanded="false">Say hello</button></div>
+ <div id="chat" hidden><q id="words" aria-live="polite"></q><div class="pair"><button id="tip">Directions</button><button id="friend">Friends</button><button id="work-talk">Daily life</button></div></div>
+ <details id="thoughts"><summary>Needs &amp; memories</summary>
+  <div class="meters"><label>Energy <meter id="energy" min="0" max="100"></meter></label><label>Hunger <meter id="hunger" min="0" max="100"></meter></label></div>
+  <p id="memory"></p><p id="journey"></p>
+ </details>
+ <details id="city-controls"><summary>City controls</summary>
+  <div class="controls-in">
+   <label>Time <output id="clock-output" for="city-hour"></output><input id="city-hour" type="range" min="0" max="23.99" step=".01"></label>
+   <label>Clock speed <select id="rate"><option value="0">Hold hour</option><option value="1">Real time</option><option value="30" selected>30×</option><option value="120">120×</option><option value="360">360×</option><option value="900">900×</option></select></label>
+   <label>Weather <select id="weather"><option value="sun">Sunshine</option><option value="cloud">Overcast</option><option value="rain">Monsoon</option><option value="auto">Changing</option></select></label>
+   <label>Festival <select id="occasion"></select></label>
+   <label>Close a shop <select id="close-shop"><option value="">Usual hours</option><option value="choko">Choko Hub</option><option value="specto">Specto Opticals</option><option value="federal">Federal Bank</option><option value="jewels">D. Raikar Jewellers</option><option value="rstore">Raikar Stores</option><option value="paints">Dulux</option><option value="gold">Golden Sands</option><option value="gift">Unique House</option><option value="all">All shops</option></select></label>
+   <label>Parade road <select id="road"><option value="auto">Automatic</option><option value="close">Close road</option></select></label>
+   <label>Street traffic <input id="traffic" type="range" min="0" max="100" step="5" value="100"></label>
+   <label>Extra walkers <input id="footfall" type="range" min="0" max="100" step="5" value="100"></label>
+   <small id="settings-note">The clock changes routines. Walking stays at human speed.</small>
+   <button id="restart">Reset city &amp; memories</button>
+   <div id="sure" hidden>Erase local memories and restart the day?<div class="pair"><button id="erase">Reset</button><button id="keep">Cancel</button></div></div>
+  </div>
+ </details>
+ <details id="city-stats"><summary>What's happening</summary><p id="totals"></p><ul id="events"></ul></details>
+ <small id="status">24 fictional residents · Memories stay on this device</small>
+</section>
       <details class="settings">
         <summary>Weather and settings</summary>
         <div class="settings-body">
@@ -142,43 +209,48 @@
       </details>
     </div>
   </section>
+  <section class="people-home" id="people-home" aria-labelledby="people-title">
+    <div class="people-intro"><h2 id="people-title">Meet the locals</h2><p>24 fictional residents live in this Margao. They go to work, get hungry, shelter from the rain and remember you when you come back.</p></div>
+    <div class="people-grid" id="people-grid"></div>
+  </section>
   <section class="discover" id="discover" aria-labelledby="discover-title">
     <div>
       <h2 id="discover-title">Same Street, Different Margao</h2>
       <p>Stand beside the garden. Switch from an ordinary afternoon to Shigmo night.</p>
       <button class="outline" type="button" data-moment="shigmo">See the transformation</button>
     </div>
-    <picture><img src="media/still-shigmo.webp" width="1152" height="648" loading="lazy" alt="The Shigmo Hanuman tableau on the road beside Municipal Garden, rendered in Margao 360"></picture>
+    <picture><img src="media/still-shigmo.webp?v=44" width="1152" height="648" loading="lazy" alt="A Romtamel troupe and the Shigmo floats on the road beside Municipal Garden, rendered in Margao Alive"></picture>
   </section>
   <section class="places-gallery" id="places-gallery" aria-labelledby="gallery-title">
     <h2 id="gallery-title">Explore the landmarks</h2>
     <div class="gallery-grid">
-      <button type="button" data-place="council"><img src="media/street-detail.webp" width="1280" height="720" loading="lazy" alt=""><span>Municipal Council</span></button>
-      <button type="button" data-place="school"><img src="media/fatima-archive.webp" width="381" height="600" loading="lazy" alt=""><span>Fatima School</span></button>
-      <button type="button" data-place="sbi"><img src="media/sbi-front.webp" width="1152" height="648" loading="lazy" alt=""><span>SBI Margao</span></button>
-      <button type="button" data-place="steps"><img src="media/grace-steps.webp" width="1135" height="1000" loading="lazy" alt=""><span>Grace Church steps</span></button>
+      <button type="button" data-place="council"><img src="media/garden-gate.webp?v=44" width="1280" height="720" loading="lazy" alt=""><span>Municipal Council</span></button>
+      <button type="button" data-place="school"><img src="media/fatima-portico.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>Fatima School</span></button>
+      <button type="button" data-place="sbi"><img src="media/sbi-front.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>SBI Margao</span></button>
+      <button type="button" data-place="steps"><img src="media/grace-estate-steps.webp?v=44" width="1152" height="648" loading="lazy" alt=""><span>Grace Church steps</span></button>
     </div>
   </section>
 </main>
 <footer>
-  <span>Margao 360°</span>
+  <span>Margao Alive</span>
   <span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span>
 </footer>
 <dialog id="trailer" class="dialog trailer" aria-labelledby="trailer-title">
-  <div class="dialog-head"><div><h2 id="trailer-title">Margao 360° trailer</h2><p>90 seconds</p></div><form method="dialog"><button class="quiet" aria-label="Close trailer">Close</button></form></div>
-  <video id="trailer-video" controls playsinline preload="none" poster="media/still-film.webp" aria-label="90-second Margao 360 trailer with English narration and captions"><track kind="captions" srclang="en" label="English" src="media/captions.vtt"></video>
+  <div class="dialog-head"><div><h2 id="trailer-title">Trailer</h2><p>90 seconds</p></div><form method="dialog"><button class="quiet" aria-label="Close trailer">Close</button></form></div>
+  <video id="trailer-video" controls playsinline preload="none" poster="media/still-film.webp" aria-label="90-second trailer with English narration and captions"><track kind="captions" srclang="en" label="English" src="media/captions.vtt?v=95fb414fa5d9"></video>
   <div class="trailer-actions">
     <button class="primary" id="trailer-scene" type="button">Explore Municipal Garden</button>
-    <a class="quiet" id="trailer-download" href="media/Margao_360_Compact_Trailer.mp4" download="Margao_360_Compact_Trailer.mp4">Download for WhatsApp</a>
+    <a class="quiet" id="trailer-download" href="media/Margao_360_Compact_Trailer.mp4?v=95fb414fa5d9" download="Margao_Alive_Compact.mp4">Download for WhatsApp</a>
   </div>
 </dialog>
 <dialog id="sources" class="dialog sources" aria-labelledby="sources-title">
   <div class="dialog-head"><h2 id="sources-title">Sources and reconstruction</h2><form method="dialog"><button class="quiet" aria-label="Close sources">Close</button></form></div>
-  <p>The model combines mapped roads, photographs and an annotated aerial reference. The SBI and post office façades follow January 2026 Street View. The MMC motorcycle stand follows the signs on Padre Miranda Road. The poders behind the Council and newspaper seller under the Grace Estate shops are local reconstructions. Individual pitches, festival floats, crowds and route details are illustrative. The road closures show the section simulated beside the garden.</p>
+  <p>The model combines mapped roads, photographs and an annotated aerial reference. The SBI and post office façades follow January 2026 Street View. The MMC motorcycle stand follows the signs on Padre Miranda Road. The poders behind the Council and newspaper seller under the Grace Estate shops are local reconstructions. Individual pitches, festival floats, crowds and route details are illustrative. The road closures show the section simulated beside the garden. Only mapped buildings and roads are shown, and the ground fades out where the mapping ends.</p>
+  <p>The Mabai arcade continues past Dulux, Lavina Stores and Federal Bank to D. Raikar Jewellers. The tiled Grace Estate row begins with Raikar Stores and Raikar Studio. These façades follow January 2026 Street View from several points on Padre Miranda Road. Specto’s displays also draw on its September 2026 shop photos. Room layouts, dimensions, trading hours and people are illustrative.</p>
   <p>The Grace Estate frontage follows the January 2026 street panoramas, the parish staircase reference and local business records. The 3D shop interiors and activities are reconstructions. Unreadable signs and unverified names are left as shown or described by shop type.</p>
   <p><a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=WummECinUQyP5WPkoalf4A&amp;heading=269&amp;pitch=1&amp;fov=90">SBI · Street View</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=tQXu5-Qr4QrJonQswvjghQ&amp;heading=359&amp;pitch=4&amp;fov=92">Post Office · Street View</a> · <a target="_blank" rel="noopener" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;pano=trSANWbdqwGMe-kKH2r2Gw&amp;heading=265&amp;pitch=-5&amp;fov=74">Motorcycle taxi bays · Street View</a> · <a target="_blank" rel="noopener" href="https://www.thegoan.net/goa-news/margao-bakers-return-to-regular-spot-behind-mmc-building/116380.html">Margao bakers · The Goan</a></p>
   <ul id="sources-list"></ul>
-  <p>Character heads use the CC0 MakeHuman HM08 mesh. Original music uses TimGM6mb instruments and custom percussion. Trailer narration uses the recording supplied for this project.</p>
+  <p>Character heads use the CC0 MakeHuman HM08 mesh. Original music uses TimGM6mb instruments and custom percussion. The battle and crowd sounds were made for this site. Trailer narration uses the recording supplied for this project.</p>
 </dialog>
 <p id="notice" class="notice" role="status" hidden></p>
 </body>

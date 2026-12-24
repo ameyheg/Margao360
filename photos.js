@@ -6,7 +6,7 @@ window.MargaoPhotos = {
     alt:"The Municipal Council from the garden crossing, showing three central arches and the upper arcade",
     path:"media/council.webp",
     source:"https://commons.wikimedia.org/wiki/File:Front_Elevation_of_Margao_Municipal_Council.jpg",
-    credit:"iMahesh · Wikimedia Commons · CC BY-SA 4.0",
+    credit:"iMahesh · Wikimedia Commons · CC BY-SA 4.0 · number plates blurred",
     license:"https://creativecommons.org/licenses/by-sa/4.0/"
   },
   south:{
@@ -28,27 +28,18 @@ window.MargaoPhotos = {
   },
   steps:{
     caption:"The street-level stairs, with the entrance arch and cross.",
-    alt:"The steps from the main road to the arched entrance of Our Lady of Grace Church, Margao",
-    path:"media/grace-steps.webp",
-    fallback:"media/church-aerial.webp",
+    external:true,
     source:"https://www.gomantaktimes.com/my-goa/things-to-do/one-of-goas-modern-churches-our-lady-of-grace-church-margao",
     credit:"Grace Church staircase photograph · Gomantak Times"
   },
   school:{
-    caption:"The stepped parapet and chevrons at the school entrance.",
-    alt:"Archival photo of the pale ochre and muted red Fatima Convent entrance, with its stepped porch and Art Deco detailing",
-    path:"media/fatima-archive.webp",
-    source:"https://goanarchitecture.blogspot.com/2007/10/art-deco-schools-of-margao-ushering-in.html",
-    credit:"Fatima Convent entrance · Goan Architecture archive",
-    note:"Archival photograph published in 2007. ",
-    fallback:"media/school.webp",
-    alternate:{
-      path:"media/school.webp",
-      alt:"Annotated aerial photo of Fatima Convent High School, showing the roof and courtyard",
-      source:"https://www.fatimaconventschoolgoa.com/",
-      credit:"Fatima Convent High School",
-      note:"Annotated aerial supplied for the reconstruction. "
-    }
+    caption:"The roof and courtyard in the aerial reference.",
+    alt:"Annotated aerial photo of Fatima Convent High School, showing the roof and courtyard",
+    path:"media/school.webp",
+    source:"https://www.fatimaconventschoolgoa.com/",
+    credit:"Fatima Convent High School",
+    note:"Annotated aerial supplied for the reconstruction. ",
+    more:["https://goanarchitecture.blogspot.com/2007/10/art-deco-schools-of-margao-ushering-in.html","Fatima Convent entrance photograph · Goan Architecture archive"]
   },
   post:{
     caption:"The red-and-cream arcade and front steps in December 2018.",
@@ -69,6 +60,17 @@ window.MargaoPhotos = {
   }
 };
 window.MargaoSources = [
+  ["https://www.goa.gov.in/wp-content/uploads/2023/02/HELICOPTER-FLOATS.pdf", "Selection of the person who plays King Momo · Government of Goa"],
+  ["https://livenewsgoa.com/shigmo-float-parade-keeps-panaji-buzzing-till-wee-hours/", "Tiger and goddess tableau at Panaji Shigmo, 2024 · Live News Goa"],
+  ["https://www.gomantaktimes.com/ampstories/web-stories/margao-carnival-a-feast-of-colour-and-culture", "King Momo and the mask float in Margao, 2024 · Rohan Fernandes, Gomantak Times"],
+  ["https://www.gomantaktimes.com/ampstories/web-stories/panjim-carnival-2025-captures-hearts", "King Momo’s red and gold float, Panjim 2025 · Rohan Fernandes, Gomantak Times"],
+  ["https://www.thegoan.net/goa-news/shigmo-parade-witnesses-huge-turnout-in-margao/82003.html", "Margao Shigmo tableaux · The Goan"],
+  ["https://www.gomantaktimes.com/ampstories/web-stories/margao-lights-up-in-pre-diwali-naraka-chaturdashi-celebrations", "Narkasur at Margao’s SGPDA Ground · Vrutha Karmali, Gomantak Times"],
+  ["https://www.google.com/maps/@?api=1&map_action=pano&pano=Lrz-NhxLBk5hUxIdmIglFg&heading=88&pitch=7&fov=90", "Lavina Stores, Federal Bank and D. Raikar Jewellers · Google Street View, January 2026"],
+  ["https://www.google.com/maps/@?api=1&map_action=pano&pano=4tCmcZifmfMyAjDm1kxX4w&heading=40&pitch=0&fov=90", "Mabai and Grace Estate at Raikar Stores and Studio · Google Street View, January 2026"],
+  ["https://www.google.com/maps/@?api=1&map_action=pano&pano=THL0qRrjbj-VRwc872ETQw&heading=95&pitch=13&fov=90", "Dulux and the Mabai upper floors · Google Street View, January 2026"],
+  ["https://www.google.com/maps/@?api=1&map_action=pano&pano=dqNxxsWa8eg0nZDi_yl9IQ&heading=86&pitch=0&fov=90", "Mabai Hotel shops and scooter parking · Google Street View, January 2026"],
+  ["https://www.google.com/maps/search/?api=1&query=Specto+Opticals+Margao&query_place_id=ChIJUZF_5BmzvzsRO61T0c0nJto", "Specto Opticals · shopfront and display photos on Google Maps, September 2026"],
   ["https://www.gomantaktimes.com/my-goa/art-culture/football-mania-fails-to-dampen-margao-shigmo-parade", "Margao’s Romtamel troupes and Shigmo photographs · Gomantak Times"],
   ["https://timesofindia.indiatimes.com/city/goa/shigmo-weaves-its-magic-in-margao/articleshow/46496856.cms", "Marching musicians and float procession · The Times of India"],
   ["https://library.timelesstruths.org/music/Joy_to_the_World/midi/", "Joy to the World · public-domain Antioch score used for the Christmas arrangement"],
@@ -86,5 +88,22 @@ window.MargaoSources = [
   ["https://goatourism.gov.in/wp-content/uploads/2018/12/Shigmo-Route.pdf", "Shigmo routes · Goa Tourism"],
   ["https://www.thegoan.net/goa-news/permanent-venue-for-carnival-shigmo-parades-in-margao/108040.html", "Margao Carnival and Shigmo route · The Goan"],
   ["https://gaonkaari.com/dilapidated-ganesh-mandap-hosts-chaturthi-celebrations-prabhav-naik-seeks-answers/", "Existing Ganesh Mandap · Gaonkaari"],
-  ["https://www.incredibleindia.gov.in/en/festivals-and-events/goa/ganesh-chavath-goa","Ganesh Chavath in Goa · Incredible India"]
+  ["https://www.incredibleindia.gov.in/en/festivals-and-events/goa/ganesh-chavath-goa","Ganesh Chavath in Goa · Incredible India"],
+  ["https://www.heraldgoa.in/goa/margao-municipal-council-building-marks-117-years-of-historic-existence-in-oblivion/170113","Municipal Council building, 1902 to 1905 · O Heraldo"],
+  ["https://freepressjournal.in/goa/goa-concerns-raised-over-portuguese-era-papers-stored-in-mmcs-dingy-room","Câmara Municipal de Salcete · Free Press Journal"],
+  ["https://www.theindianpanorama.news/travel/margao-goas-cultural-marvel","Aga Khan Children’s Park, 1959 · The Indian Panorama"],
+  ["https://en.wikipedia.org/wiki/Margao","Praça Jorge Barreto · Wikipedia"],
+  ["https://www.thegoan.net/goa-news/heritage-building-housing-margao-post-office-paints-a-sorry-picture-of-neglect-and-apathy/125308.html","Margao Post Office building · The Goan"],
+  ["https://goatourism.gov.in/?p=51","Motorcycle pilots · Goa Tourism"],
+  ["https://www.gomantaktimes.com/amp/story/news/goa/goas-pilots-riding-a-rough-road-face-storm-of-uncertainty","Pilot permits from 1981 · Gomantak Times"],
+  ["https://www.autocarpro.in/feature/fuel-hikes-make-life-tough-for-goa-motorcycle-taxis-81748","Pilots and their bikes at a Goa stand · Autocar Professional"],
+  ["https://www.heraldgoa.in/goa/margao-motorcycle-taxi-association-opposes-app-based-bike-taxi-services-ahead-of-goa-wide-protest/481661/","Margao motorcycle pilots, 2026 · O Heraldo"],
+  ["https://www.magzter.com/hi/stories/lifestyle/Incredible-Goa/HONK-IF-YOU-LOVE-PO","The poder and his bread · Incredible Goa"],
+  ["https://www.thegoan.net/life-sunday/from-entrudo-to-floats-the-evolution-of-goa’s-carnival/143426.html","How Goa’s Carnival evolved · The Goan"],
+  ["https://utsav.gov.in/view-event/shigmotsav-2","Shigmotsav · Utsav, Ministry of Tourism"],
+  ["https://www.incredibleindia.gov.in/en/festivals-and-events/goa/narak-chaturdashi","Narkasur and Narak Chaturdashi · Incredible India"],
+  ["https://www.outlooktraveller.com/experiences/heritage/did-you-know-about-goas-unique-diwali-celebrations-the-narakasura-chaturdashi","Akash kandil lanterns · Outlook Traveller"],
+  ["https://www.goya.in/blog/in-goa-ganesh-chaturthi-is-a-celebration-of-nature","The matoli · Goya"]
 ];
+
+window.frontageViews = Object.fromEntries(Object.entries({federal:0,raikar:1,mabaisouth:2,southwalk:2,mabai:3,mabaiwalk:3,klobby:3}).map(([key,i])=>[key,window.MargaoSources[i][0]]));
