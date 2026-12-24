@@ -15768,7 +15768,7 @@ const decode64 = text => Uint8Array.from(atob(text.trim()), char => char.charCod
 const take = async name => {
   const packed=byId('asset:'+name);
   if(packed)return new Response(decode64(packed.textContent));
-  const response=await fetch(new URL('assets/'+name,document.baseURI));
+  const response=await fetch(new URL('assets/'+name+'?v=b07d31d05edb',document.baseURI));
   if(!response.ok)throw new Error("Could not load "+name);
   return response;
 };
@@ -15801,7 +15801,7 @@ async function openModel() {
   await Promise.all(sources.filter(id=>!byId(id)).map(async id => {
     cachedSource[id]=await (await take(id+'.txt')).text();
   }));
-  const modules = byId("three-src") ? embeddedModules() : ["three","orbit"].map(id=>import("./assets/"+id+".js"));
+  const modules = byId("three-src") ? embeddedModules() : ["three","orbit"].map(id=>import("./assets/"+id+".js?v=b07d31d05edb"));
   const [THREE,{OrbitControls},bytes] = await Promise.all([...modules,modelPromise]);
   return buildWorld(THREE,OrbitControls,bytes);
 }

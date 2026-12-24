@@ -109,7 +109,7 @@ function loadFrame() {
   const mount = () => {
     if (frame !== current) return;
     if (assets.scene) current.srcdoc = assets.scene;
-    else current.src = "scene/index.html?v=44";
+    else current.src = "scene/index.html?v=b07d31d05edb";
     $("frame-mount").replaceChildren(current);
   };
   if (location.protocol === "file:" && !assets.scene) {
