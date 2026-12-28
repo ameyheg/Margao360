@@ -494,7 +494,9 @@ function stopPreview() {
   $("wave").hidden=desired.place!=="santa";
   previewRange=undefined;
 }
-function mainTrailerSource(){return asset("media/Margao_360_Compact_Trailer.mp4");}
+function mainTrailerSource(){return asset("media/Margao_Alive_Trailer.mp4");}
+// Short scene previews for devices without 3D are still cut from the first trailer.
+function previewSource(){return asset("media/Margao_360_Compact_Trailer.mp4");}
 function fallbackRange(intent) {
   const namedRanges={
     drone:[24,28],free:[24,28],scooter:[15,18],ride:[15,18],
@@ -516,7 +518,7 @@ $("play-preview").onclick = () => {
   previewRange = fallbackRange(desired);
   recorded.hidden = false;
   $("scene-error").hidden = true;
-  if (!recorded.getAttribute("src")) recorded.src = mainTrailerSource();
+  if (!recorded.getAttribute("src")) recorded.src = previewSource();
   if (recorded.readyState > 0) recorded.currentTime = previewRange[0];
   recorded.play().catch(() => tell("Use the video controls to start playback."));
 };
@@ -525,17 +527,16 @@ recorded.addEventListener("timeupdate",()=>{
   if(previewRange&&recorded.currentTime>=previewRange[1]){recorded.pause();recorded.currentTime=previewRange[0];}
 });
 const chapters = [
-  [0,{place:"council"}],[4,{place:"market"}],[9,{place:"papers"}],[12,{place:"pilots"}],
-  [15,{tour:"ride"},"Ride a scooter"],[18,{place:"sbi"}],[20,{place:"school"}],
-  [22,{place:"post"}],[24,{tour:"drone"},"Start the drone tour"],
-  [28,{tour:"walk"},"Start the walking tour"],[31,{place:"family"}],
-  [33,{place:"benches"}],[35,{place:"benches",rain:true},"Explore the monsoon"],
-  [38,{place:"grace-shops",rain:true}],[40,{place:"counter"}],
-  [42,{place:"steps"}],[44,{place:"grace"}],[47,{festival:"carnival"}],
-  [54,{moment:"shigmo"}],[60,{place:"mandap",festival:"ganesh"}],
-  [63,{festival:"visarjan"}],[66,{festival:"narkasur"}],[70,{festival:"lanterns"}],
-  [74,{place:"santa",festival:"christmas"}],[78,{festival:"christmas"}],
-  [81,{place:"council"}],[85,{place:"street"},"Explore Margao in 3D"]
+  [0,{place:"market"}],[5,{place:"council"}],[8,{place:"market"}],[9.5,{place:"papers"}],
+  [11,{place:"fatimaassembly"}],[13,{place:"benches"}],[17,{place:"gate"}],[18.5,{place:"friends"}],
+  [20,{place:"school"}],[21.5,{place:"oldstand"}],[23,{place:"kandeel"}],[24.5,{place:"snows"}],
+  [26,{place:"lohia"}],[27.5,{place:"pilots"}],[29.5,{place:"petrolrow"}],[31.5,{place:"collectorate"}],
+  [33,{place:"market",rain:true},"Explore the monsoon"],[35.4,{place:"collectorate",rain:true}],
+  [38,{place:"council"}],[40,{place:"rosgaddo"}],[49.2,{festival:"narkasur"}],
+  [67,{festival:"carnival"}],[68.5,{moment:"shigmo"}],[70,{place:"mandap",festival:"ganesh"}],
+  [71.5,{place:"santa",festival:"christmas"}],[73,{tour:"drone"},"Start the drone tour"],
+  [77,{place:"fatimaassembly"}],[79.4,{place:"council"}],[83.2,{place:"benches"}],
+  [86,{place:"street"},"Explore Margao in 3D"]
 ];
 function trailerChapter() {
   return chapters.findLast(chapter => trailerVideo.currentTime >= chapter[0]) || chapters[0];
