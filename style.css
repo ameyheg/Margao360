@@ -52,7 +52,7 @@ button,a { transition:background-color .18s ease,border-color .18s ease,color .1
 .discover picture:after { content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#14282225,transparent 26%); }
 .discover img { height:clamp(245px,28vw,423px);border-radius:0;object-position:center 45%; }
 .places-gallery { margin:37px var(--gutter) 0; }
-.gallery-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:14px; }
+.gallery-grid { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-top:14px; }
 .gallery-grid button { text-align:left;display:grid;grid-template-rows:1fr auto;padding:0;overflow:hidden;background:#192f27; }
 .gallery-grid img { height:clamp(97px,14vw,215px);width:100%;object-fit:cover;object-position:center 52%; }
 .gallery-grid span { display:block;padding:10px 12px;font-size:.88rem;color:#f8f0df; }
@@ -128,7 +128,7 @@ button,a { transition:background-color .18s ease,border-color .18s ease,color .1
 .daybar{font-size:.81rem;color:#dfca9d;justify-content:space-between;border-block:1px solid #eadabe35;padding:9px 0;font-variant-numeric:tabular-nums}
 .daybar i,.clock-chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#94d7a5;margin:0 3px 1px;box-shadow:0 0 0 3px #90d4aa22}
 .profile{margin:18px 0 11px;gap:12px}
-.face{flex:none;border-radius:50%;background:#e6bc91 url('media/faces.webp?v=39') 0 0 / 600% 400%;height:58px;width:58px;box-shadow:0 0 0 3px #e7bc743b;border:1px solid #f0cc8a}
+.face{flex:none;border-radius:50%;background:#e6bc91 url('media/faces.webp?v=72') 0 0 / 600% 400%;height:58px;width:58px;box-shadow:0 0 0 3px #e7bc743b;border:1px solid #f0cc8a}
 .bio{flex:1;min-width:0}
 #life #who{display:block;font:500 1.43rem var(--serif);width:100%;border:none;padding:0;background-color:transparent;letter-spacing:-.03em;cursor:pointer;height:32px;color:#f8e7c6}
 #who option{background:#173931;font:1rem system-ui;letter-spacing:0}
@@ -219,3 +219,5 @@ button,a { transition:background-color .18s ease,border-color .18s ease,color .1
 .viewport{scroll-margin-top:8px}
 .comparison a.outline{padding:8px 13px}
 @media(min-width:761px){.viewport{height:clamp(430px,64svh,900px)}}
+@media(max-width:480px){#meet{left:auto;right:8px;bottom:14px;transform:none}}
+@media(max-width:760px){.gallery-grid [data-place="fatimaassembly"]{grid-column:1/-1;grid-row:1}.gallery-grid [data-place="fatimaassembly"] img{height:clamp(150px,46vw,320px)}}

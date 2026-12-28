@@ -34,8 +34,21 @@ def strike():
     t=T(1.5);x=sum(a*np.sin(2*np.pi*f*t+rg.uniform(0,6))*env(t,.0008,d) for f,a,d in((742,.5,.34),(1187,.6,.42),(1763,.55,.36),(2689,.5,.28),(3911,.42,.20),(5230,.3,.14),(7010,.2,.08)));return x*.7+hp(rg.normal(size=len(t)),2500)*env(t,.0005,.03)*1.2+sweep(t,160,60,.04)*env(t,.001,.10)*.8
 def catch():
     t=T(.7);return sum(a*np.sin(2*np.pi*f*t)*env(t,.001,.18) for f,a in((1568,.6),(2349,.5),(3136,.3)))+hp(rg.normal(size=len(t)),3000)*env(t,.0005,.010)*.6
+def creak():
+    # The hydraulic arm: a pump under load and the frame giving a little.
+    t=T(1.1);u=t/1.1;e=np.minimum(1,u/.08)*np.clip((1-u)/.25,0,1);f=88+34*np.sin(np.pi*u**.8);ph=2*np.pi*np.cumsum(f)/SR;x=sum(np.sin(h*ph+h)*a for h,a in((1,.5),(2,.42),(3,.28),(5,.16),(8,.08)))*e*.55+bp(rg.normal(size=len(t)),900,3000)*e*.22
+    p=.05
+    while p<.95:
+        i=int(p*SR);n=T(.05);g=np.sin(2*np.pi*rg.uniform(330,620)*(1+.5*p)*n)*env(n,.001,.010);x[i:i+len(g)]+=g*rg.uniform(.15,.5);p+=rg.uniform(.02,.07)
+    return x
+def bells():
+    # Ankle bells as the foot lands.
+    t=T(.8);x=np.zeros(len(t))
+    for _ in range(46):
+        o=int(min(.42,abs(rg.normal(0,.075)))*SR);n=T(.26);f=rg.uniform(2900,6100);g=sum(a*np.sin(2*np.pi*f*r*n+rg.uniform(0,6))*env(n,.0006,d) for r,a,d in((1,.6,.075),(1.41,.3,.05),(2.03,.15,.03)));k=min(len(g),len(x)-o);x[o:o+k]+=g[:k]*rg.uniform(.15,.7)*np.exp(-o/SR/.22)
+    return x+sweep(t,120,62,.02)*env(t,.001,.045)*2.2
 mono=lambda x:x.mean(1) if x.ndim==2 else x
-parts=[('draw',draw(),.30),('loose',loose(),.85),('hit',hit(),.80),('swish',swish(),.62),('roar',mono(room(roar(),rg,1.1,.22)),.95),('growl',mono(room(roar(1.7,58,7),rg,1.1,.22)),.70),('fall',fall(),.95),('conch',mono(room(conch(),rg,1.1,.30)),.72),('spin',spin(),.30),('throw',throw(),.72),('strike',strike(),.72),('catch',catch(),.40),('cheer',mono(crowd(rg,3.8,46,'cheer')),.85),('gasp',mono(crowd(rg,1.25,34,'gasp')),.62)]
+parts=[('draw',draw(),.30),('loose',loose(),.85),('hit',hit(),.80),('swish',swish(),.62),('roar',mono(room(roar(),rg,1.1,.22)),.95),('growl',mono(room(roar(1.7,58,7),rg,1.1,.22)),.70),('fall',fall(),.95),('conch',mono(room(conch(),rg,1.1,.30)),.72),('spin',spin(),.30),('throw',throw(),.72),('strike',strike(),.72),('catch',catch(),.40),('cheer',mono(crowd(rg,3.8,46,'cheer')),.85),('gasp',mono(crowd(rg,1.25,34,'gasp')),.62),('creak',creak(),.34),('bells',bells(),.46)]
 table={};out=[];at=.05;out.append(np.zeros(int(.05*SR)))
 for n,x,g in parts:
     x=np.asarray(x)/np.abs(x).max()*g

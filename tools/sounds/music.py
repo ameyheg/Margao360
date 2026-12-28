@@ -1,5 +1,6 @@
 """Needs: pip install numpy scipy pretty_midi, pip install --no-deps tinysoundfont, and ffmpeg.
-python3 music.py shigmo,narkasur,carnival,ganesh,visarjan,lanterns,bustle   then copy the mp3 files to scene/assets/audio.
+python3 music.py carnival,ganesh,visarjan,lanterns,bustle   then copy the mp3 files to scene/assets/audio.
+shigmo.mp3 and narkasur.mp3 are now the owner's own drum recordings: do not overwrite them with the shigmo() and narkasur() tunes below.
 Longer festival tunes: the site's own eight-bar themes, now with new layers, a break and a second melody."""
 import sys,subprocess,os,re
 import tinysoundfont,pretty_midi

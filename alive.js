@@ -114,7 +114,7 @@ function save(){
 }
 window.addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-const L=window.MargaoLife={people:[],places,gardenCell,onPath,nodes:N,seats,shops,open,step,reset,talk,select,free,clock,config,save,description,climate,paths};
+const L=window.MargaoLife={people:[],places,gardenCell,onPath,nodes:N,seats,shops,open,step,reset,talk,select,free,clock,config,save,description,climate,paths,costs,bends};
 function clock(h=L.hour){let m=Math.round(h*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function reset(clear=true){
  if(clear){untilSave=0;memories={};dirty=true;save()}

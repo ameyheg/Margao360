@@ -6,7 +6,7 @@ const named = (selector, dataKey) => Object.fromEntries(
 );
 const festivals = named("[data-festival]", "festival");
 const places = named("[data-place]", "place");
-const tours = {drone:"Drone tour", scooter:"Scooter tour", walk:"Walking tour", wander:"Free walk", ride:"Ride a scooter", free:"Free flight"};
+const tours = {day:"A Day in Margao", drone:"Drone tour", scooter:"Scooter tour", walk:"Walking tour", wander:"Free walk", ride:"Ride a scooter", free:"Free flight"};
 const web = location.protocol === "https:" || location.protocol === "http:";
 const targetOrigin = web ? location.origin : "*";
 const assets = window.MargaoOfflineAssets || {};
@@ -109,7 +109,7 @@ function loadFrame() {
   const mount = () => {
     if (frame !== current) return;
     if (assets.scene) current.srcdoc = assets.scene;
-    else current.src = "scene/index.html?v=b07d31d05edb";
+    else current.src = "scene/index.html?v=72";
     $("frame-mount").replaceChildren(current);
   };
   if (location.protocol === "file:" && !assets.scene) {
@@ -173,35 +173,41 @@ function intentFromURL() {
   return result;
 }
 const landmarkStills = {south:"drone",north:"drone",grace:"walk",steps:"walk",sbi:"scooter",mandap:"ganesh",parade:"shigmo"};
-const streetRenders = {gate:"garden-gate",street:"still-drone",mabaisouth:"mabai-south",federal:"federal",raikar:"raikar",southwalk:"southwalk",mabai:"mabai",mabaiwalk:"mabai-walk",choko:"choko",specto:"specto",klobby:"klobby",market:"poders",papers:"news-vendor",pilots:"pilot-stand",family:"family-walk",friends:"garden-friends",counter:"khadi-counter",school:"fatima-portico",grace:"grace-court",sbi:"sbi-front",north:"aga-khan",south:"formal-garden",santa:"meet-santa",council:"street-detail",post:"post-arcade","grace-shops":"grace-estate-garden","lohia-shops":"grace-estate-lohia",steps:"grace-estate-steps"};
+const streetRenders = {sabina:"road-sabina",sbipilots:"road-sbipilots",sabinacorner:"road-sabinacorner",oldstand:"road-oldstand",busbays:"road-busbays",gomant:"road-gomant",gomantshops:"road-gomantshops",kandeel:"road-kandeel",lohia:"road-lohia",lohiastage:"road-lohiastage",petrolrow:"road-petrolrow",bharat:"road-bharat",clubhp:"road-clubhp",postpump:"road-postpump",behind:"road-behind",naikrow:"road-naikrow",residency:"road-residency",nova:"road-nova",saloon:"road-saloon",kamat:"road-kamat",kamatdoor:"road-kamatdoor",busstop:"road-busstop",comunidade:"road-comunidade",snows:"road-snows",rosgaddo:"road-rosgaddo",kamatroad:"road-kamatroad",collectorate:"road-collectorate",officegate:"road-officegate",mabaisteps:"road-mabaisteps",officecorner:"road-officecorner",avenue:"road-avenue",longuinhos:"road-longuinhos",penguim:"road-penguim",carocenter:"road-carocenter",bharne:"road-bharne",costapereira:"road-costapereira",pimenta:"road-pimenta",sbicorner:"sbi-corner",fatimagaddos:"fatima-gaddos",gaddos:"gaddos",sbiside:"sbi-side",gate:"garden-gate",street:"still-drone",mabaisouth:"mabai-south",federal:"federal",raikar:"raikar",southwalk:"southwalk",mabai:"mabai",mabaiwalk:"mabai-walk",choko:"choko",specto:"specto",klobby:"klobby",market:"poders",papers:"news-vendor",pilots:"pilot-stand",family:"family-walk",friends:"garden-friends",counter:"khadi-counter",school:"fatima-portico",fatimaside:"fatima-gate-2",fatimacourt:"fatima-court",fatimaassembly:"fatima-assembly",fatimafaces:"fatima-faces",fatimarows:"fatima-rows",fatimabalcony:"fatima-balcony",fatimaplay:"fatima-play",fatimainside:"fatima-inside",fatimaroof:"fatima-aerial",grace:"grace-court",sbi:"sbi-front",north:"aga-khan",south:"formal-garden",santa:"meet-santa",council:"street-detail",post:"post-arcade","grace-shops":"grace-estate-garden","lohia-shops":"grace-estate-lohia",steps:"grace-estate-steps"};
 const festivalStills = new Set(["carnival","shigmo","narkasur","lanterns","ganesh","visarjan","christmas"]);
 function setBackdrop(intent) {
-  document.querySelector(".backdrop").style.objectFit=["mabaisouth","federal","raikar","southwalk","mabai","choko","specto","klobby","mabaiwalk"].includes(intent.place)?"contain":"";
+  document.querySelector(".backdrop").style.objectFit=[...["avenue", "longuinhos", "penguim", "carocenter", "bharne", "costapereira", "pimenta", "collectorate", "officegate", "mabaisteps", "officecorner", "kamat", "kamatdoor", "busstop", "kamatroad", "comunidade", "snows", "rosgaddo", "petrolrow", "bharat", "clubhp", "postpump", "behind", "naikrow", "residency", "nova", "saloon", "sabina", "sbipilots", "sabinacorner", "oldstand", "busbays", "gomant", "gomantshops", "kandeel", "lohia", "lohiastage"],"mabaisouth","federal","raikar","southwalk","mabai","choko","specto","klobby","mabaiwalk"].includes(intent.place)?"contain":"";
   if (intent.tour) {
     const view = intent.tour === "scooter" ? "ride-scooter" : intent.tour === "drone" ? "still-drone" : "tour-" + intent.tour;
-    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=44");
+    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=72");
     return;
   }
   if (intent.place === "benches") {
     const view = intent.rain ? "garden-benches-rain" : "garden-benches";
-    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=44");
+    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=72");
     return;
   }
   if (streetRenders[intent.place]) {
-    document.querySelector(".backdrop").src = asset("media/" + streetRenders[intent.place] + ".webp?v=44");
+    document.querySelector(".backdrop").src = asset("media/" + streetRenders[intent.place] + ".webp?v=72");
     return;
   }
   if (intent.festival==="shigmo" && [2,7,8].includes(intent.float) && !intent.place && !intent.tour && !intent.moment) {
-    document.querySelector(".backdrop").src = asset("media/" + {2:"krishna",7:"durga",8:"narsimha"}[intent.float] + ".webp?v=44");
+    document.querySelector(".backdrop").src = asset("media/" + {2:"krishna",7:"durga",8:"narsimha"}[intent.float] + ".webp?v=72");
     return;
   }
   const still = intent.moment === "day" ? "drone" : intent.moment === "shigmo" ? "shigmo" :
     landmarkStills[intent.place] || (festivalStills.has(intent.festival) ? intent.festival : "");
   const name = still === "christmas" ? "christmas-santas" : still;
   const path = name ? "media/still-" + name + ".webp" : "media/city-cover.webp";
-  document.querySelector(".backdrop").src = asset(path+(['carnival','shigmo','narkasur'].includes(name)?"?v=44":""));
+  document.querySelector(".backdrop").src = asset(path+(['carnival','shigmo','narkasur'].includes(name)?"?v=72":""));
 }
 function activate(intent, tab, updateURL = true) {
+  // Jump to a clear morning for the assembly. Preserve a shared time or weather.
+  if((intent.place==="fatimaassembly"||intent.place==="fatimarows"||intent.place==="fatimafaces")&&!Number.isFinite(intent.hour)){
+    intent={...intent,hour:8,rain:false,festival:"everyday"};
+  }
+  // The gaddo is only there in the evening.
+  if(intent.place==="rosgaddo"&&!(intent.hour>=17.2&&intent.hour<23.9))intent={...intent,hour:19.25};
   showStudio();
   $("photo-view").hidden = true;
   stopPreview();
@@ -230,7 +236,16 @@ function activate(intent, tab, updateURL = true) {
   $("panorama").textContent=pano?"Compare in Street View":"See the real photo";
   if(photo?.external)$("panorama").href=photo.source;
   if(pano){$("panorama").href=pano;$("comparison-label").textContent="Padre Miranda Road · January 2026"}
+  if (intent.place==="sbicorner"||["avenue", "longuinhos", "penguim", "carocenter", "bharne", "costapereira", "pimenta", "collectorate", "officegate", "mabaisteps", "officecorner"].includes(intent.place)) $("comparison-label").textContent="Abade Faria Road · January 2026";
+  if (["collectorate", "officegate", "mabaisteps", "officecorner"].includes(intent.place)) $("comparison-label").textContent="Padre Miranda Road · January 2026";
+  if (["petrolrow", "bharat", "clubhp", "postpump"].includes(intent.place)) $("comparison-label").textContent="SBI to Post Office · January 2026";
+  if (["behind", "naikrow", "residency", "nova", "saloon"].includes(intent.place)) $("comparison-label").textContent="Opposite the Municipal Council · January 2026";
+  if (["sabina", "sbipilots", "sabinacorner", "oldstand", "busbays", "gomant", "gomantshops"].includes(intent.place)) $("comparison-label").textContent="Old Bus Stand · January 2026";
+  if (["kandeel", "lohia", "lohiastage"].includes(intent.place)) $("comparison-label").textContent="Kandeel and Lohia Maidan · January 2026";
+  if (intent.place==="snows") $("comparison-label").textContent="Isidorio Baptista Road · January 2026";
   if (photo) $("comparison-label").textContent = photo.caption;
+  if (['school','gaddos','sbiside','fatimagaddos'].includes(intent.place)) $("comparison-label").textContent = "M Menezes Road · January 2026";
+  if (intent.place==='fatimacourt'||intent.place==='fatimaside') $("comparison-label").textContent = "Rua Miguel de Loyola Furtado · January 2026";
   if (web && updateURL) {
     const q = queryFor(intent);
     history.replaceState(null, "", q.size ? "?" + q.toString() : location.pathname);
@@ -437,11 +452,14 @@ for (const node of document.querySelectorAll("[data-tour]")) node.onclick = () =
 for (const node of document.querySelectorAll("[data-festival]")) node.onclick = () => activate({festival:node.dataset.festival}, "festivals");
 for (const node of document.querySelectorAll("[data-moment]")) node.onclick = () => activate({moment:node.dataset.moment}, "festivals");
 for (const node of document.querySelectorAll("[data-place]")) {
-  node.onclick = () => activate({place:node.dataset.place, festival:node.dataset.inFestival || nativeState.festival || "everyday", rain:nativeState.rain ?? desired.rain}, "places");
+  node.onclick = () => {
+    const place=node.dataset.place;
+    const sharedMorning=(place==='school'||place.startsWith('fatima'))&&place!=='fatimaassembly'&&place!=='fatimarows'&&place!=='fatimafaces'&&city.hour>=7.75&&city.hour<8.75;
+    activate({place, festival:node.dataset.inFestival || nativeState.festival || "everyday", rain:nativeState.rain ?? desired.rain,...(sharedMorning?{hour:city.hour}:{})}, "places");
+  };
 }
 
 const trailerVideo = $("trailer-video");
-if (!web) trailerVideo.querySelector("track").src = "data:text/vtt;base64,V0VCVlRUCgowMDowMC41NjAgLS0+IDAwOjAzLjc2MApIb3cgbXVjaCBvZiBHb2EgY2FuIHlvdSBkaXNjb3ZlcgpvbiBhIHNpbmdsZSBzdHJlZXQ/CgowMDowMy45ODUgLS0+IDAwOjA1LjIwNQpDb21lIHRvIE1hcmdhby4KCjAwOjA1LjMyNSAtLT4gMDA6MDcuMTA1ClN0YXJ0IGF0IHRoZSBNdW5pY2lwYWwgR2FyZGVuLgoKMDA6MDcuMzYwIC0tPiAwMDoxMC42MDAKRnJvbSB1cCBoZXJlLCB5b3UgY2FuIHNlZQp0aGUgd2hvbGUgdG93biB3YWtpbmcgdXAuCgowMDoxMC43NzUgLS0+IDAwOjEyLjE5NQpCdXQgY29tZSBhIGxpdHRsZSBjbG9zZXIuCgowMDoxMi4zODAgLS0+IDAwOjE1LjQ0MApUaGF04oCZcyB0aGUgcG9kZXIsCndpdGggYSBiYXNrZXQgb2Ygd2FybSBwYW8uCgowMDoxNS43NzAgLS0+IDAwOjE4LjU1NQpVbmRlciB0aGUgc2hvcHMsIHRoZSBtb3JuaW5nIHBhcGVycwphcmUgYWxyZWFkeSBvdXQuCgowMDoxOC41OTAgLS0+IDAwOjIwLjQ3NQpTZWUgdGhvc2UgYmxhY2stYW5kLXllbGxvdyBiaWtlcz8KCjAwOjIwLjUxMCAtLT4gMDA6MjEuNjkwClRoYXTigJlzIHlvdXIgcmlkZS4KCjAwOjIxLjc3MCAtLT4gMDA6MjMuNzkwCkhvcCBvbiB3aXRoIGEgbW90b3JjeWNsZSBwaWxvdC4KCjAwOjI0LjczMCAtLT4gMDA6MjYuMjMwClBhc3QgdGhlIHNob3BzIGF0IE1hYmFpLAoKMDA6MjYuNjkwIC0tPiAwMDoyOC42MTAKdXAgdG8gdGhlIHN0ZXBzIG9mIEdyYWNlIENodXJjaC4KCjAwOjMwLjIwMCAtLT4gMDA6MzMuNjkwCkJhY2sgaW4gdGhlIGdhcmRlbiwKdGhlcmXigJlzIGFsd2F5cyB0aW1lIGZvciBhIGNoYXQuCgowMDozNC40OTAgLS0+IDAwOjM2LjI1MApFdmVuIHdoZW4gdGhlIG1vbnNvb24gYXJyaXZlcy4KCjAwOjM3Ljc3MCAtLT4gMDA6NDEuMDEwCk5vdyBpbWFnaW5lIHN0YW5kaW5nIHJpZ2h0IGhlcmUKZm9yIGEgd2hvbGUgeWVhci4KCjAwOjQyLjI4MCAtLT4gMDA6NDMuODYwCkhlcmUgY29tZXMgS2luZyBNb21vIQoKMDA6NDQuNzYwIC0tPiAwMDo0Ni44ODAKVGhlIEt1bmJpIGRhbmNlcnMgYXJlIGNsb3NlIGJlaGluZC4KCjAwOjQ3LjU5MCAtLT4gMDA6NDguNjcwCkFuZCBsb29rIHVwIQoKMDA6NDguODIwIC0tPiAwMDo1MC43MDAKVGhlcmXigJlzIGEgdG9kZHkgdGFwcGVyIGluIHRoZSBwYXJhZGUuCgowMDo1MS40MzAgLS0+IDAwOjUzLjkxMApUaG9zZSBkcnVtcyBjYW4gbWVhbiBvbmx5IG9uZSB0aGluZy4KCjAwOjU0LjE5MCAtLT4gMDA6NTUuMjcwClNoaWdtbyEKCjAwOjU3LjY0MCAtLT4gMDA6NTkuMDQwCldlIHdlbGNvbWUgR2FucGF0aSwKCjAwOjU5LjgzMCAtLT4gMDE6MDEuMDMwCnRoZW4gc2VlIGhpbSBvZmYuCgowMTowMi4yMzAgLS0+IDAxOjAzLjYxMApPbiB0aGUgZXZlIG9mIERpd2FsaSwKCjAxOjA0LjE0MCAtLT4gMDE6MDUuNjU1CktyaXNobmEgZHJhd3MgaGlzIGJvdy4KCjAxOjA1LjY5MCAtLT4gMDE6MDcuNTUwClRoZSBjcm93ZCBob2xkcyBpdHMgYnJlYXRoLgoKMDE6MDkuMTEwIC0tPiAwMToxMC45NzAKTGFudGVybnMgbGlnaHQgdXAgdGhlIHN0cmVldC4KCjAxOjExLjgwMCAtLT4gMDE6MTQuOTYwCkFuZCBhdCBDaHJpc3RtYXMsClNhbnRhIGhhcyBhIGxpdHRsZSBzdXJwcmlzZS4KCjAxOjE2LjY5MCAtLT4gMDE6MTguODkwCkFsbCB0aGlzLCBhcm91bmQgb25lIGdhcmRlbi4KCjAxOjE5Ljc1MCAtLT4gMDE6MjAuODMwCldhbGsgaXQuCgowMToyMS4yMjAgLS0+IDAxOjIyLjMwMApSaWRlIGl0LgoKMDE6MjIuNjcwIC0tPiAwMToyMy43NTAKRmx5IG92ZXIgaXQuCgowMToyNC44NTAgLS0+IDAxOjI2LjM1MApNYXJnYW8gQWxpdmUuCgowMToyNi45NzAgLS0+IDAxOjI4LjM3MApXaGVyZSB3aWxsIHlvdSBnbyBmaXJzdD8K";
 const recorded = $("recorded-view");
 let previewRange;
 const hello = $("santa-hello");
@@ -476,31 +494,22 @@ function stopPreview() {
   $("wave").hidden=desired.place!=="santa";
   previewRange=undefined;
 }
-function mainTrailerSource(){return asset("media/Margao_360_Compact_Trailer.mp4?v=95fb414fa5d9");}
-// Clip boundaries in seconds in the 90-second Margao Alive trailer.
+function mainTrailerSource(){return asset("media/Margao_360_Compact_Trailer.mp4");}
 function fallbackRange(intent) {
-  const ranges = {
-    everyday:[0,12],council:[0,4],gate:[4,7.25],drone:[7.25,10.25],free:[76,79.5],
-    street:[76,79.5],plan:[7.25,10.25],north:[7.25,10.25],south:[76,79.5],
-    post:[10.25,12],market:[12,15+16/24],papers:[15+16/24,18+10/24],
-    pilots:[18+10/24,23+10/24],scooter:[81,82.5],ride:[81,82.5],
-    sbi:[81,82.5],school:[7.25,10.25],steps:[26.5,28.25],grace:[26.5,30.25],
-    family:[30.25,31.875],friends:[31.875,34.25],benches:[31.875,34.25],
-    walk:[79.5,81],wander:[79.5,81],parade:[42,57.5],
-    carnival:[42,51.25],shigmo:[51.25,57.5],ganesh:[57.5,59.75],mandap:[57.5,59.75],
-    visarjan:[59.75,62],narkasur:[62,68.75],lanterns:[68.75,72],
-    christmas:[72,76],santa:[72,76]
+  const namedRanges={
+    drone:[24,28],free:[24,28],scooter:[15,18],ride:[15,18],
+    walk:[28,35],wander:[28,35],day:[28,35],everyday:[0,15],street:[24,28],plan:[24,28],
+    carnival:[47,54],shigmo:[54,60],ganesh:[60,63],visarjan:[63,66],
+    narkasur:[66,70],lanterns:[70,74],christmas:[74,81],santa:[74,78],
+    gate:[0,4],council:[0,4],market:[4,9],papers:[9,12],pilots:[12,15],
+    sbi:[18,20],school:[20,22],fatimaside:[20,22],fatimacourt:[20,22],fatimainside:[20,22],fatimaplay:[20,22],fatimabalcony:[20,22],fatimaroof:[20,22],post:[22,24],
+    south:[28,35],north:[24,28],family:[31,33],benches:[33,35],friends:[33,35],
+    "grace-shops":[38,40],"lohia-shops":[38,40],counter:[40,42],
+    steps:[42,44],grace:[42,47],mandap:[60,63],parade:[47,60]
   };
-  if(intent.rain) return [34.25,42];
-  if(intent.moment) return intent.moment==="day"?ranges.everyday:ranges.shigmo;
-  const name=intent.tour||intent.place||intent.festival;
-  if (["mabai","mabaiwalk","mabaisouth","southwalk","choko","specto","klobby","federal","raikar"].includes(name)) return [24.75,26.5];
-  if (["grace-shops","lohia-shops","counter"].includes(name)) return [15+16/24,18+10/24];
-  if (intent.float) {
-    const cut=chapters.find(([,target])=>target.festival===intent.festival && target.float===intent.float);
-    if (cut) return [cut[0],chapters[chapters.indexOf(cut)+1][0]];
-  }
-  return ranges[name] || ranges.everyday;
+  if(intent.rain)return [35,38];
+  if(intent.moment)return intent.moment==="day"?namedRanges.everyday:namedRanges.shigmo;
+  return namedRanges[intent.tour||intent.place||intent.festival] || namedRanges.everyday;
 }
 $("play-preview").onclick = () => {
   pauseChristmasPreviewAudio();
@@ -516,23 +525,17 @@ recorded.addEventListener("timeupdate",()=>{
   if(previewRange&&recorded.currentTime>=previewRange[1]){recorded.pause();recorded.currentTime=previewRange[0];}
 });
 const chapters = [
-  [0,{place:"council"}],[4,{place:"gate"}],[7.25,{tour:"drone"},"Start the drone tour"],
-  [10.25,{place:"post"}],[12,{place:"market"}],[15+16/24,{place:"papers"}],
-  [18+10/24,{place:"pilots"}],[23+10/24,{tour:"ride"},"Ride a scooter"],
-  [24.75,{place:"federal"}],[26.5,{place:"steps"}],[28.25,{place:"grace"}],
-  [30.25,{place:"family"}],[31.875,{place:"friends"}],
-  [34.25,{place:"benches",rain:true},"Explore the monsoon"],
-  [38,{place:"parade",rain:true},"Explore the parade road"],
-  [42,{festival:"carnival",float:1}],[44.75,{festival:"carnival",float:2}],
-  [47,{festival:"carnival",float:3}],[48.5,{festival:"carnival",float:8}],
-  [51.25,{festival:"shigmo",float:1}],[53.25,{festival:"shigmo",float:2}],
-  [54.75,{festival:"shigmo",float:7}],[56,{festival:"shigmo",float:9}],
-  [57.5,{place:"mandap",festival:"ganesh"}],[59.75,{festival:"visarjan"}],
-  [62,{festival:"narkasur",float:4}],[64.5,{festival:"narkasur",float:1}],
-  [68.75,{festival:"lanterns"}],[72,{place:"santa",festival:"christmas"},"Meet Santa"],
-  [76,{place:"south"}],[79.5,{tour:"walk"},"Start the walking tour"],
-  [81,{tour:"ride"},"Ride a scooter"],[82.5,{tour:"drone"},"Start the drone tour"],
-  [85.875,{place:"street"},"Explore Margao in 3D"]
+  [0,{place:"council"}],[4,{place:"market"}],[9,{place:"papers"}],[12,{place:"pilots"}],
+  [15,{tour:"ride"},"Ride a scooter"],[18,{place:"sbi"}],[20,{place:"school"}],
+  [22,{place:"post"}],[24,{tour:"drone"},"Start the drone tour"],
+  [28,{tour:"walk"},"Start the walking tour"],[31,{place:"family"}],
+  [33,{place:"benches"}],[35,{place:"benches",rain:true},"Explore the monsoon"],
+  [38,{place:"grace-shops",rain:true}],[40,{place:"counter"}],
+  [42,{place:"steps"}],[44,{place:"grace"}],[47,{festival:"carnival"}],
+  [54,{moment:"shigmo"}],[60,{place:"mandap",festival:"ganesh"}],
+  [63,{festival:"visarjan"}],[66,{festival:"narkasur"}],[70,{festival:"lanterns"}],
+  [74,{place:"santa",festival:"christmas"}],[78,{festival:"christmas"}],
+  [81,{place:"council"}],[85,{place:"street"},"Explore Margao in 3D"]
 ];
 function trailerChapter() {
   return chapters.findLast(chapter => trailerVideo.currentTime >= chapter[0]) || chapters[0];
@@ -612,7 +615,7 @@ function paintAtlas(){
   for(let [x,z] of [[32,41],[28,77],[21,136],[15,170],[9,188],[12,222]])c.lineTo(X(x),Y(z))
   c.stroke();c.setLineDash([])
  }
- if(!overview||w>650)for(const [x,z,n] of [[-40,309,'Post Office'],[53,219,'Hotel Mabai'],[-30,178,'Pandal'],[-9,108,'Municipal Garden'],[-89,141,'Fatima School'],[-68,105,'SBI'],[71,149,'Grace Church'],[-3,1,'Municipal Council']]){
+ if(!overview||w>650)for(const [x,z,n] of [[-40,309,'Post Office'],[53,219,'Hotel Mabai'],[-30,178,'Pandal'],[-9,108,'Municipal Garden'],[-111,153,'Fatima School'],[-68,105,'SBI'],[71,149,'Grace Church'],[-3,1,'Municipal Council']]){
   if(Math.hypot(X(x)-X(p.x),Y(z)-Y(p.z))>60)tag(X(x),Y(z),n==='Pandal'&&city.event!=='ganesh'?'Canopy':n)
  }
  if(detail&&!overview)for(const id of ['choko','gold','jewels','federal','lavina','photo','paints','specto','lobby','kbank','sbi','post','news','gift','look','cycle','work','gate','poolL','statue','seatE','seatW','n2']){
@@ -659,7 +662,7 @@ function displayLife(tab){
  $('viewport').classList.toggle('people-view',inLife);$('life-hud').hidden=!inLife;
  showStory(desired);
  if(inLife){
-  stopPreview();if(!aerial.getAttribute('src'))aerial.src=asset('media/city.webp?v=44');
+  stopPreview();if(!aerial.getAttribute('src'))aerial.src=asset('media/city.webp?v=72');
   if(!initiated){initiated=true;showPerson(city.selected,false)}
   if(ready&&!wantMap&&city.near<0)message('resident',{id:city.selected});
   syncControls()
