@@ -18311,16 +18311,6 @@ function createStreetScene(THREE, data, art) {
   breadRow.rotation.y=-.026;
   breadRow.name='Poders · road behind the Municipal Council';
   const sellers=[],marketMotion=[],dogs=[];
-  const rainAwning=art.group(breadRow);
-  rainAwning.visible=false;
-  art.bake(rainAwning,'Rain cover over the bread baskets',g=>{
-    for(let i=0;i<3;i++){
-      const x=(i-1)*3.117;
-      art.piece(g,'box','#386c97',x-.136,2.328,-.411,3.116,.039,1.953).rotation.x=.146;
-      art.piece(g,'box','#235179',x-.136,2.116,.55,3.116,.169,.05);
-      for(const [z,h] of [[.483,2.213],[-1.3,2.44]])for(const s of i===2?[-1,1]:[-1])art.rail(g,'#5a483a',[x-.136+s*1.45,0,z],[x-.136+s*1.45,h,z],.032);
-    }
-  });
   const streetPerson=(g,x,z,yaw,style,title)=>{
     const f=art.actor(g,style);
     f.root.name=title;f.root.position.set(x,.015,z);f.root.rotation.y=yaw;
@@ -19790,6 +19780,7 @@ function createStreetScene(THREE, data, art) {
     for(const [kind,cell,x,y,z,rx,ry,rz,a=.36,b=.274] of list){
       m.makeRotationFromEuler(e.set(rx,ry,rz,'YXZ')).setPosition(x,y,z);
       if(kind==='flat')sheet(cell,2,3,(u,t)=>[(u-.5)*a,.0012*sin(9*u+4*t),(.5-t)*b]);
+      else if(kind==='under')sheet(cell,2,3,(u,t)=>[(u-.5)*a,.0012*sin(9*u+4*t),(.5-t)*b],(u,t)=>[u,t]);// seen from below
       else if(kind==='wrap')sheet(cell,10,10,(u,t)=>{const p=(u-.5)*2,q=(t-.5)*2,e=Math.max(Math.abs(p),Math.abs(q)),up=ramp(e,.62,1);return [p*a*(.5-.055*up),.062*up*(1+.25*sin(7*p+5*q))+.0035*sin(11*u+8*t),-q*b*(.5-.055*up)];});
       else if(kind==='roll')sheet(cell,1,16,(u,t)=>{const q=u*2*PI*1.12,k=a*(1-.10*u);return [k*cos(q),t*b,k*sin(q)];},(u,t)=>[t,u]);
       else sheet(cell,9,3,(u,t)=>{const q=(t-.5)*2,h=Math.abs(q);return [(u-.5)*a,-Math.max(0,h-.10)*b*(q>0?1:.82)+.010*Math.cos(Math.min(1,h/.1)*PI/2),Math.sign(q)*(.012+.030*h+.012*sin(5*u))];},(u,t)=>[1-u,t>.5?1-(t-.5)*2:t*2]);
@@ -20688,7 +20679,7 @@ breads(cart,'pav',[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(j=>{const h=j<8?0:j<12?1
   const closeBodies=[];
   let benchReader=-1;
   const benchPaper=art.group(layer);benchPaper.name='Newspaper on the bench';benchPaper.visible=false;
-  newsprint(benchPaper,[['flat',5,0,.002,0,0,PI,0,.36,.27],['flat',2,.004,-.004,-.006,0,PI+.03,0,.36,.27]]);
+  newsprint(benchPaper,[['flat',2,0,.002,0,0,PI,0,.36,.27],['under',5,.004,-.004,-.006,0,PI+.03,0,.36,.27]]);
   function readOnBench(id){benchReader=id;benchPaper.visible=id>=0;if(id>=0){const f=locals[id].f;f.bodyGroup.add(benchPaper);benchPaper.position.set(0,1.075,.355);benchPaper.rotation.set(-.88,0,0);}}
   const worldChecks={
     gap(p,to){
@@ -22367,7 +22358,6 @@ breads(cart,'pav',[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(j=>{const h=j<8?0:j<12?1
       umbrellas=Boolean(value);
       for(const {customer} of sellers)customer.parasol.visible=umbrellas;
       for(const {person} of shopActors)if(person.parasol)person.parasol.visible=umbrellas;
-      rainAwning.visible=umbrellas;
       for(const pedestrian of pedestrians)pedestrian.parasol.visible=umbrellas;
     }
   };
@@ -22683,7 +22673,7 @@ const decode64 = text => Uint8Array.from(atob(text.trim()), char => char.charCod
 const take = async name => {
   const packed=byId('asset:'+name);
   if(packed)return new Response(decode64(packed.textContent));
-  const response=await fetch(new URL('assets/'+name+'?v=72',document.baseURI));
+  const response=await fetch(new URL('assets/'+name+'?v=74',document.baseURI));
   if(!response.ok)throw new Error("Could not load "+name);
   return response;
 };

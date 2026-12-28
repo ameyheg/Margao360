@@ -128,7 +128,7 @@ button,a { transition:background-color .18s ease,border-color .18s ease,color .1
 .daybar{font-size:.81rem;color:#dfca9d;justify-content:space-between;border-block:1px solid #eadabe35;padding:9px 0;font-variant-numeric:tabular-nums}
 .daybar i,.clock-chip i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#94d7a5;margin:0 3px 1px;box-shadow:0 0 0 3px #90d4aa22}
 .profile{margin:18px 0 11px;gap:12px}
-.face{flex:none;border-radius:50%;background:#e6bc91 url('media/faces.webp?v=72') 0 0 / 600% 400%;height:58px;width:58px;box-shadow:0 0 0 3px #e7bc743b;border:1px solid #f0cc8a}
+.face{flex:none;border-radius:50%;background:#e6bc91 url('media/faces.webp?v=74') 0 0 / 600% 400%;height:58px;width:58px;box-shadow:0 0 0 3px #e7bc743b;border:1px solid #f0cc8a}
 .bio{flex:1;min-width:0}
 #life #who{display:block;font:500 1.43rem var(--serif);width:100%;border:none;padding:0;background-color:transparent;letter-spacing:-.03em;cursor:pointer;height:32px;color:#f8e7c6}
 #who option{background:#173931;font:1rem system-ui;letter-spacing:0}

@@ -15,10 +15,10 @@ for p in('council-kit.bin','ambient-lite.bin','ambient.bin','narkasur.bin','shig
     data+=f'<script type="text/plain" id="asset:{p}">{b64(A+p)}</script>\n'
 audio={n[:-4]:b64(A+'audio/'+n) for n in sorted(os.listdir(A+'audio')) if n!='promo.mp3'}
 data+=f'<script type="application/json" id="audio-assets">{json.dumps(audio)}</script>\n'
-a,b='<script src="../alive.js?v=72"></script>','<script src="scene.js?v=72"></script>'
+a,b='<script src="../alive.js?v=74"></script>','<script src="scene.js?v=74"></script>'
 assert html.count(a)==1 and html.count(b)==1
 html=html.replace(a,data+'<script>'+safe(rd(R+'alive.js'))+'</script>').replace(b,'<script>'+safe(rd(R+'scene/scene.js'))+'</script>')
 out=json.dumps(html,ensure_ascii=False).replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-pics={'media/city.webp?v=72':'data:image/webp;base64,'+b64(R+'media/city.webp')}
+pics={'media/city.webp?v=74':'data:image/webp;base64,'+b64(R+'media/city.webp')}
 open(R+'scene/offline.js','w',encoding='utf-8').write('// Offline copy of the 3D scene. Used only when index.html is opened by double-click.\nwindow.MargaoOfflineAssets='+json.dumps(pics)[:-1]+',"scene":'+out+'};\n')
 print(round(os.path.getsize(R+'scene/offline.js')/1e6,1),'MB')

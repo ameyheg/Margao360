@@ -109,7 +109,7 @@ function loadFrame() {
   const mount = () => {
     if (frame !== current) return;
     if (assets.scene) current.srcdoc = assets.scene;
-    else current.src = "scene/index.html?v=72";
+    else current.src = "scene/index.html?v=74";
     $("frame-mount").replaceChildren(current);
   };
   if (location.protocol === "file:" && !assets.scene) {
@@ -179,27 +179,27 @@ function setBackdrop(intent) {
   document.querySelector(".backdrop").style.objectFit=[...["avenue", "longuinhos", "penguim", "carocenter", "bharne", "costapereira", "pimenta", "collectorate", "officegate", "mabaisteps", "officecorner", "kamat", "kamatdoor", "busstop", "kamatroad", "comunidade", "snows", "rosgaddo", "petrolrow", "bharat", "clubhp", "postpump", "behind", "naikrow", "residency", "nova", "saloon", "sabina", "sbipilots", "sabinacorner", "oldstand", "busbays", "gomant", "gomantshops", "kandeel", "lohia", "lohiastage"],"mabaisouth","federal","raikar","southwalk","mabai","choko","specto","klobby","mabaiwalk"].includes(intent.place)?"contain":"";
   if (intent.tour) {
     const view = intent.tour === "scooter" ? "ride-scooter" : intent.tour === "drone" ? "still-drone" : "tour-" + intent.tour;
-    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=72");
+    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=74");
     return;
   }
   if (intent.place === "benches") {
     const view = intent.rain ? "garden-benches-rain" : "garden-benches";
-    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=72");
+    document.querySelector(".backdrop").src = asset("media/" + view + ".webp?v=74");
     return;
   }
   if (streetRenders[intent.place]) {
-    document.querySelector(".backdrop").src = asset("media/" + streetRenders[intent.place] + ".webp?v=72");
+    document.querySelector(".backdrop").src = asset("media/" + streetRenders[intent.place] + ".webp?v=74");
     return;
   }
   if (intent.festival==="shigmo" && [2,7,8].includes(intent.float) && !intent.place && !intent.tour && !intent.moment) {
-    document.querySelector(".backdrop").src = asset("media/" + {2:"krishna",7:"durga",8:"narsimha"}[intent.float] + ".webp?v=72");
+    document.querySelector(".backdrop").src = asset("media/" + {2:"krishna",7:"durga",8:"narsimha"}[intent.float] + ".webp?v=74");
     return;
   }
   const still = intent.moment === "day" ? "drone" : intent.moment === "shigmo" ? "shigmo" :
     landmarkStills[intent.place] || (festivalStills.has(intent.festival) ? intent.festival : "");
   const name = still === "christmas" ? "christmas-santas" : still;
   const path = name ? "media/still-" + name + ".webp" : "media/city-cover.webp";
-  document.querySelector(".backdrop").src = asset(path+(['carnival','shigmo','narkasur'].includes(name)?"?v=72":""));
+  document.querySelector(".backdrop").src = asset(path+(['carnival','shigmo','narkasur'].includes(name)?"?v=74":""));
 }
 function activate(intent, tab, updateURL = true) {
   // Jump to a clear morning for the assembly. Preserve a shared time or weather.
@@ -662,7 +662,7 @@ function displayLife(tab){
  $('viewport').classList.toggle('people-view',inLife);$('life-hud').hidden=!inLife;
  showStory(desired);
  if(inLife){
-  stopPreview();if(!aerial.getAttribute('src'))aerial.src=asset('media/city.webp?v=72');
+  stopPreview();if(!aerial.getAttribute('src'))aerial.src=asset('media/city.webp?v=74');
   if(!initiated){initiated=true;showPerson(city.selected,false)}
   if(ready&&!wantMap&&city.near<0)message('resident',{id:city.selected});
   syncControls()
